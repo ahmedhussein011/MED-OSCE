@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>MED | OSCE Trainer</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root {
+      --primary: #2c3e50;
+      --secondary: #3498db;
+      --accent: #e74c3c;
+      --success: #2ecc71;
+      --light: #ecf0f1;
+      --dark: #2c3e50;
+      --card-bg: #ffffff;
+      --shadow: 0 10px 20px rgba(0,0,0,0.1);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: #333;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 30px;
+      color: white;
+      padding: 20px;
+      border-radius: 15px;
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(10px);
+      box-shadow: var(--shadow);
+      width: 100%;
+    }
+
+    h1 {
+      font-size: 2.8rem;
+      margin-bottom: 10px;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 15px;
+    }
+
+    .subtitle {
+      font-size: 1.2rem;
+      opacity: 0.9;
+      font-weight: 300;
+    }
+
+    .dashboard {
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 25px;
+      margin-bottom: 25px;
+    }
+
+    @media (max-width: 768px) {
+      .dashboard {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .stats-card {
+      background: var(--card-bg);
+      border-radius: 15px;
+      padding: 25px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .stats-card h3 {
+      color: var(--primary);
+      margin-bottom: 15px;
+      font-size: 1.3rem;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 15px;
+      width: 100%;
+    }
+
+    .stat {
+      text-align: center;
+      padding: 15px 10px;
+      border-radius: 10px;
+      background: var(--light);
+    }
+
+    .stat-value {
+      font-size: 1.8rem;
+      font-weight: bold;
+      color: var(--secondary);
+    }
+
+    .stat-label {
+      font-size: 0.9rem;
+      color: var(--dark);
+      margin-top: 5px;
+    }
+
+    .station-selector {
+      background: var(--card-bg);
+      border-radius: 15px;
+      padding: 25px;
+      box-shadow: var(--shadow);
+    }
+
+    .station-selector h3 {
+      color: var(--primary);
+      margin-bottom: 15px;
+      font-size: 1.3rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    select {
+      width: 100%;
+      padding: 15px;
+      border-radius: 10px;
+      border: 2px solid var(--light);
+      font-size: 1rem;
+      background: white;
+      margin-bottom: 20px;
+      transition: all 0.3s ease;
+    }
+
+    select:focus {
+      border-color: var(--secondary);
+      outline: none;
+      box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.3);
+    }
+
+    .progress-container {
+      width: 100%;
+      background-color: var(--light);
+      border-radius: 10px;
+      overflow: hidden;
+      margin-bottom: 10px;
+      height: 25px;
+      position: relative;
+      box-shadow: inset 0 1px 3px rgba(0,0,0,0.2);
+    }
+
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(to right, #00c6ff, #0072ff);
+      transition: width 0.5s ease-in-out;
+      border-radius: 10px;
+    }
+
+    .progress-text {
+      position: absolute;
+      width: 100%;
+      text-align: center;
+      top: 0;
+      left: 0;
+      line-height: 25px;
+      font-size: 0.9rem;
+      font-weight: bold;
+      color: var(--dark);
+      text-shadow: 0 0 2px white;
+    }
+
+    .task-box {
+      background: var(--card-bg);
+      padding: 40px 30px;
+      border-radius: 20px;
+      box-shadow: var(--shadow);
+      border-left: 6px solid var(--secondary);
+      position: relative;
+      width: 100%;
+      text-align: center;
+      font-size: 1.6rem;
+      font-weight: 600;
+      margin-bottom: 30px;
+      min-height: 180px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .task-icon {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      font-size: 2rem;
+      color: var(--secondary);
+      opacity: 0.7;
+    }
+
+    .button-group {
+      display: flex;
+      gap: 15px;
+      flex-wrap: wrap;
+      justify-content: center;
+      width: 100%;
+      margin-bottom: 20px;
+    }
+
+    button {
+      padding: 15px 30px;
+      border: none;
+      border-radius: 50px;
+      font-size: 1.1rem;
+      font-weight: bold;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 160px;
+      justify-content: center;
+    }
+
+    button.start {
+      background: linear-gradient(135deg, var(--success), #27ae60);
+      color: white;
+      box-shadow: 0 4px 15px rgba(46, 204, 113, 0.4);
+    }
+
+    button.reset {
+      background: linear-gradient(135deg, #e74c3c, #c0392b);
+      color: white;
+      box-shadow: 0 4px 15px rgba(231, 76, 60, 0.4);
+    }
+
+    button:disabled {
+      background: #bdc3c7;
+      cursor: not-allowed;
+      transform: none;
+      box-shadow: none;
+    }
+
+    button:hover:not(:disabled) {
+      transform: translateY(-3px);
+      box-shadow: 0 7px 20px rgba(0, 0, 0, 0.2);
+    }
+
+    button:active {
+      transform: translateY(1px);
+    }
+
+    .timer {
+      background: var(--card-bg);
+      border-radius: 15px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+      text-align: center;
+      margin-bottom: 25px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 15px;
+    }
+
+    .timer-text {
+      font-size: 1.2rem;
+      color: var(--dark);
+      font-weight: 600;
+    }
+
+    .timer-display {
+      font-size: 2rem;
+      font-weight: bold;
+      color: var(--accent);
+      background: var(--light);
+      padding: 10px 20px;
+      border-radius: 10px;
+      min-width: 120px;
+    }
+
+    .notification {
+      position: fixed;
+      top: 30px;
+      right: 30px;
+      background: var(--success);
+      color: white;
+      padding: 20px 25px;
+      border-radius: 10px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+      z-index: 1000;
+      display: none;
+      align-items: center;
+      gap: 15px;
+      font-weight: 600;
+      animation: slideIn 0.5s ease;
+    }
+
+    @keyframes slideIn {
+      from { transform: translateX(100%); opacity: 0; }
+      to { transform: translateX(0); opacity: 1; }
+    }
+
+    .completion-badge {
+      display: none;
+      text-align: center;
+      background: var(--card-bg);
+      border-radius: 15px;
+      padding: 30px;
+      box-shadow: var(--shadow);
+      margin-bottom: 25px;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+      100% { transform: scale(1); }
+    }
+
+    .badge-icon {
+      font-size: 4rem;
+      color: var(--success);
+      margin-bottom: 15px;
+    }
+
+    .completion-text {
+      font-size: 1.5rem;
+      font-weight: bold;
+      color: var(--primary);
+      margin-bottom: 10px;
+    }
+
+    .completion-subtext {
+      color: var(--dark);
+      opacity: 0.8;
+    }
+
+    footer {
+      margin-top: 30px;
+      text-align: center;
+      color: white;
+      font-style: italic;
+      opacity: 0.8;
+      padding: 20px;
+      width: 100%;
+    }
+
+    .station-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 15px;
+      margin-top: 15px;
+    }
+
+    .station-card {
+      background: var(--light);
+      border-radius: 10px;
+      padding: 15px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      border: 2px solid transparent;
+    }
+
+    .station-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--secondary);
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+
+    .station-card.active {
+      background: var(--secondary);
+      color: white;
+    }
+
+    .station-icon {
+      font-size: 1.8rem;
+      margin-bottom: 10px;
+      color: var(--secondary);
+    }
+
+    .station-card.active .station-icon {
+      color: white;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1><i class="fas fa-stethoscope"></i> MED | OSCE Trainer</h1>
+      <p class="subtitle">Developed by Ahmed Hussein</p>
+    </header>
+
+    <div class="dashboard">
+      <div class="stats-card">
+        <h3><i class="fas fa-chart-line"></i> Progress Stats</h3>
+        <div class="stats-grid">
+          <div class="stat">
+            <div class="stat-value" id="completedCount">0</div>
+            <div class="stat-label">Completed</div>
+          </div>
+          <div class="stat">
+            <div class="stat-value" id="totalCount">0</div>
+            <div class="stat-label">Total Tasks</div>
+          </div>
+          <div class="stat">
+            <div class="stat-value" id="completionRate">0%</div>
+            <div class="stat-label">Completion</div>
+          </div>
+          <div class="stat">
+            <div class="stat-value" id="sessionCount">0</div>
+            <div class="stat-label">Sessions</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="station-selector">
+        <h3><i class="fas fa-clipboard-list"></i> Select Station</h3>
+        <select id="chapterSelect" onchange="filterQuestions()">
+          <option value="all">All Stations</option>
+          <option value="Focused History">Focused History</option>
+          <option value="Cardio">Cardio</option>
+          <option value="Chest">Chest</option>
+          <option value="Abdomen">Abdomen</option>
+          <option value="Neuro">Neuro</option>
+          <option value="General">General</option>
+        </select>
+        
+        <div class="station-cards">
+          <div class="station-card" data-station="all">
+            <div class="station-icon"><i class="fas fa-globe"></i></div>
+            <div>All Stations</div>
+          </div>
+          <div class="station-card" data-station="Focused History">
+            <div class="station-icon"><i class="fas fa-comment-medical"></i></div>
+            <div>History</div>
+          </div>
+          <div class="station-card" data-station="Cardio">
+            <div class="station-icon"><i class="fas fa-heartbeat"></i></div>
+            <div>Cardio</div>
+          </div>
+          <div class="station-card" data-station="Chest">
+            <div class="station-icon"><i class="fas fa-lungs"></i></div>
+            <div>Chest</div>
+          </div>
+          <div class="station-card" data-station="Abdomen">
+            <div class="station-icon"><i class="fas fa-procedures"></i></div>
+            <div>Abdomen</div>
+          </div>
+          <div class="station-card" data-station="Neuro">
+            <div class="station-icon"><i class="fas fa-brain"></i></div>
+            <div>Neuro</div>
+          </div>
+          <div class="station-card" data-station="General">
+            <div class="station-icon"><i class="fas fa-user-md"></i></div>
+            <div>General</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="progress-container">
+      <div id="progressBar" class="progress-bar"></div>
+      <div id="progressText" class="progress-text">0% Complete</div>
+    </div>
+
+    <div class="task-box" id="questionBox">
+      <div class="task-icon"><i class="fas fa-tasks"></i></div>
+      Select a station and click Start!
+    </div>
+
+    <div class="timer">
+      <div class="timer-text">Time on current task:</div>
+      <div class="timer-display" id="timerDisplay">00:00</div>
+    </div>
+
+    <div class="button-group">
+      <button class="start" id="startButton" onclick="showNextQuestion()">
+        <i class="fas fa-play-circle"></i> Start Task
+      </button>
+      <button class="reset" onclick="resetQuestions()">
+        <i class="fas fa-redo"></i> Reset Session
+      </button>
+    </div>
+
+    <div class="completion-badge" id="completionBadge">
+      <div class="badge-icon"><i class="fas fa-trophy"></i></div>
+      <div class="completion-text">Station Completed!</div>
+      <div class="completion-subtext">Great job! Ready for the next challenge?</div>
+    </div>
+
+    <footer>
+      <p>Developed by Ahmed Hussein</p>
+    </footer>
+
+    <div id="notification" class="notification">
+      <i class="fas fa-check-circle"></i>
+      <span>All Tasks Completed Successfully!</span>
+    </div>
+  </div>
+
+  <script>
+    const questions = [
+      // Focused History
+      { chapter: "Focused History", text: "Complain: Cough" },
+      { chapter: "Focused History", text: "Complain: Dyspnea" },
+      { chapter: "Focused History", text: "Complain: Hemoptysis" },
+      { chapter: "Focused History", text: "Complain: Abdominal pain" },
+      { chapter: "Focused History", text: "Complain: Hematemesis" },
+      { chapter: "Focused History", text: "Complain: Jaundice" },
+      { chapter: "Focused History", text: "Complain: LL edema" },
+      { chapter: "Focused History", text: "Complain: Palpitation" },
+      { chapter: "Focused History", text: "Complain: Chest Pain" },
+      { chapter: "Focused History", text: "Complain: Weakness of Lt side of body" },
+      { chapter: "Focused History", text: "Complain: Weakness of both LL" },
+
+      // Cardio
+      { chapter: "Cardio", text: "Inspect & Palpate the heart" },
+      { chapter: "Cardio", text: "Auscultate the heart" },
+
+      // Chest
+      { chapter: "Chest", text: "Inspect the chest" },
+      { chapter: "Chest", text: "Palpate the chest" },
+      { chapter: "Chest", text: "Percuss the chest" },
+      { chapter: "Chest", text: "Auscultate the chest" },
+
+      // Abdomen
+      { chapter: "Abdomen", text: "Inspect the abdomen" },
+      { chapter: "Abdomen", text: "Palpate the liver" },
+      { chapter: "Abdomen", text: "Palpate the Spleen" },
+      { chapter: "Abdomen", text: "Percuss for ascites" },
+
+      // Neuro
+      { chapter: "Neuro", text: "Inspect the upper limb" },
+      { chapter: "Neuro", text: "Inspect the lower limb" },
+      { chapter: "Neuro", text: "Elicit tone in the lower limb" },
+      { chapter: "Neuro", text: "Elicit tone in the upper limb" },
+      { chapter: "Neuro", text: "Elicit power in the lower limb" },
+      { chapter: "Neuro", text: "Elicit power in the upper limb" },
+      { chapter: "Neuro", text: "Elicit reflexes in the lower limb" },
+      { chapter: "Neuro", text: "Elicit reflexes in the upper limb" },
+      { chapter: "Neuro", text: "Examine cranial nerves" },
+      { chapter: "Neuro", text: "Elicit the coordination" },
+      { chapter: "Neuro", text: "Examine sensations in upper limb" },
+      { chapter: "Neuro", text: "Examine sensations in lower limb" },
+
+      // General
+      { chapter: "General", text: "Examine Neck Veins" },
+      { chapter: "General", text: "Examine Pulse" },
+      { chapter: "General", text: "Examine LL Edema" }
+    ];
+
+    let shuffled = [];
+    let index = 0;
+    let timerInterval;
+    let seconds = 0;
+    let sessionCount = parseInt(localStorage.getItem('sessionCount')) || 0;
+    const startButton = document.getElementById('startButton');
+    const notification = document.getElementById('notification');
+    const completionBadge = document.getElementById('completionBadge');
+    const timerDisplay = document.getElementById('timerDisplay');
+
+    // Initialize station cards
+    document.querySelectorAll('.station-card').forEach(card => {
+      card.addEventListener('click', function() {
+        document.querySelectorAll('.station-card').forEach(c => c.classList.remove('active'));
+        this.classList.add('active');
+        document.getElementById('chapterSelect').value = this.getAttribute('data-station');
+        filterQuestions();
+      });
+    });
+
+    // Update stats
+    function updateStats() {
+      const totalCompleted = parseInt(localStorage.getItem('totalCompleted')) || 0;
+      
+      document.getElementById('completedCount').textContent = index;
+      document.getElementById('totalCount').textContent = shuffled.length;
+      
+      // Calculate completion rate for current session
+      const completionRate = shuffled.length > 0 ? Math.round((index / shuffled.length) * 100) : 0;
+      document.getElementById('completionRate').textContent = completionRate + '%';
+      
+      document.getElementById('sessionCount').textContent = sessionCount;
+    }
+
+    // Save progress to localStorage
+    function saveProgress() {
+      localStorage.setItem('shuffledQuestions', JSON.stringify(shuffled));
+      localStorage.setItem('currentIndex', index);
+      localStorage.setItem('selectedChapter', document.getElementById('chapterSelect').value);
+      localStorage.setItem('sessionCount', sessionCount);
+      
+      // Update completed count for stats
+      if (index > 0) {
+        localStorage.setItem('completedCount', index);
+        const totalCompleted = parseInt(localStorage.getItem('totalCompleted')) || 0;
+        localStorage.setItem('totalCompleted', totalCompleted + 1);
+      }
+    }
+
+    // Load progress from localStorage
+    function loadProgress() {
+      const savedQuestions = localStorage.getItem('shuffledQuestions');
+      const savedIndex = localStorage.getItem('currentIndex');
+      const savedChapter = localStorage.getItem('selectedChapter');
+      
+      if (savedChapter) {
+        document.getElementById('chapterSelect').value = savedChapter;
+        document.querySelectorAll('.station-card').forEach(card => {
+          if (card.getAttribute('data-station') === savedChapter) {
+            card.classList.add('active');
+          } else {
+            card.classList.remove('active');
+          }
+        });
+      }
+      
+      if (savedQuestions && savedIndex) {
+        shuffled = JSON.parse(savedQuestions);
+        index = parseInt(savedIndex);
+        document.getElementById("questionBox").textContent = 
+          index > 0 ? shuffled[index - 1].text : "Select a station and click Start!";
+        if (index >= shuffled.length && shuffled.length > 0) {
+          showCompletion();
+        }
+      } else {
+        filterQuestions();
+      }
+      
+      updateStats();
+    }
+
+    function filterQuestions() {
+      const selectedChapter = document.getElementById('chapterSelect').value;
+      
+      if (selectedChapter === "all") {
+        shuffled = [...questions];
+      } else {
+        shuffled = questions.filter(q => q.chapter === selectedChapter);
+      }
+      
+      resetQuestions();
+      saveProgress();
+    }
+
+    function shuffleQuestions() {
+      // Shuffle the current filtered questions
+      for (let i = shuffled.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+      }
+      index = 0;
+      startButton.disabled = false;
+      completionBadge.style.display = 'none';
+    }
+
+    function startTimer() {
+      clearInterval(timerInterval);
+      seconds = 0;
+      timerInterval = setInterval(() => {
+        seconds++;
+        const minutes = Math.floor(seconds / 60);
+        const remainingSeconds = seconds % 60;
+        timerDisplay.textContent = `${minutes.toString().padStart(2, '0')}:${remainingSeconds.toString().padStart(2, '0')}`;
+      }, 1000);
+    }
+
+    function stopTimer() {
+      clearInterval(timerInterval);
+    }
+
+    function showCompletion() {
+      // Show notification
+      notification.style.display = 'flex';
+      setTimeout(() => {
+        notification.style.display = 'none';
+      }, 4000);
+      
+      // Show completion badge
+      completionBadge.style.display = 'block';
+      
+      // Disable start button
+      startButton.disabled = true;
+      
+      // Stop timer
+      stopTimer();
+      
+      // Increment session count
+      sessionCount++;
+      localStorage.setItem('sessionCount', sessionCount);
+      
+      // Update stats
+      updateStats();
+    }
+
+    function showNextQuestion() {
+      if (index === 0 && shuffled.length === 0) filterQuestions();
+      
+      if (index < shuffled.length) {
+        document.getElementById("questionBox").textContent = shuffled[index].text;
+        index++;
+        
+        // Start timer for this task
+        startTimer();
+      } else {
+        showCompletion();
+        return;
+      }
+      updateProgress();
+      saveProgress();
+      updateStats();
+    }
+
+    function resetQuestions() {
+      shuffleQuestions();
+      document.getElementById("questionBox").textContent = shuffled.length > 0 ? 
+        "Ready! Click Start to begin the OSCE station!" : "No tasks in this station";
+      index = 0;
+      updateProgress();
+      saveProgress();
+      stopTimer();
+      timerDisplay.textContent = "00:00";
+      completionBadge.style.display = 'none';
+      updateStats();
+    }
+
+    function updateProgress() {
+      const progress = shuffled.length > 0 ? (index / shuffled.length) * 100 : 0;
+      document.getElementById("progressBar").style.width = progress + "%";
+      document.getElementById("progressText").textContent = Math.round(progress) + "% Complete";
+    }
+
+    // Initialize on load
+    loadProgress();
+    updateProgress();
+    
+    // Set initial active station card
+    document.querySelector('.station-card[data-station="all"]').classList.add('active');
+  </script>
+</body>
+</html>
